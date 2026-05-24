@@ -1,0 +1,9 @@
+{
+  "name": "redglow-beauty",
+  "version": "1.0.0",
+  "description": "红辉同创 - 美容院会员推广系统",
+  "scripts": {
+    "dev": "npx serve . -l 3000",
+    "start": "npx serve . -l 3000 --cors"
+  }
+}
