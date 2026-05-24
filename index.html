@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>红辉同创</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{
+            font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+            background:#f5f0eb;color:#333;padding-bottom:80px;
+        }
+        .header{
+            background:linear-gradient(135deg,#c0392b,#e74c3c);
+            color:#fff;padding:40px 20px 30px;text-align:center;
+        }
+        .header h1{font-size:28px;font-weight:700;letter-spacing:2px}
+        .header p{font-size:14px;opacity:.9;margin-top:8px}
+        .header .logo{
+            width:80px;height:80px;background:rgba(255,255,255,.2);
+            border-radius:50%;margin:0 auto 15px;
+            display:flex;align-items:center;justify-content:center;font-size:36px;
+            cursor:pointer;
+        }
+        .container{max-width:420px;margin:0 auto;padding:0 16px}
+
+        /* 登录 */
+        .login-box{
+            background:#fff;border-radius:20px;padding:32px 24px;
+            margin-top:30px;box-shadow:0 2px 20px rgba(0,0,0,.08);
+            text-align:center;
+        }
+        .login-box h2{font-size:22px;margin-bottom:6px}
+        .login-box .sub{font-size:14px;color:#999;margin-bottom:24px}
+        .login-box input{
+            width:100%;padding:14px 16px;border:1px solid #ddd;
+            border-radius:12px;font-size:16px;margin-bottom:12px;
+            outline:none;transition:border-color .2s;
+        }
+        .login-box input:focus{border-color:#c0392b}
+        .login-box .btn{
+            width:100%;padding:14px;border:none;border-radius:12px;
+            font-size:16px;font-weight:600;cursor:pointer;
+            background:linear-gradient(135deg,#c0392b,#e74c3c);color:#fff;
+        }
+        .login-box .btn:active{transform:scale(.97)}
+
+        /* 卡片 */
+        .card-section{margin-top:-20px}
+        .card-item{
+            background:#fff;border-radius:16px;padding:20px;
+            margin-bottom:12px;box-shadow:0 2px 12px rgba(0,0,0,.06);
+            display:flex;align-items:center;gap:16px;
+            border:2px solid transparent;transition:all .3s;cursor:pointer;
+        }
+        .card-item.active{border-color:#c0392b;background:#fff5f5}
+        .card-item .icon{
+            width:60px;height:60px;border-radius:12px;
+            display:flex;align-items:center;justify-content:center;
+            font-size:28px;flex-shrink:0;
+        }
+        .card-1 .icon{background:#fef3e2}
+        .card-2 .icon{background:#e8f4fd}
+        .card-3 .icon{background:#fce8e6}
+        .card-info{flex:1}
+        .card-info .name{font-size:17px;font-weight:600}
+        .card-info .price{font-size:14px;color:#c0392b;font-weight:700;margin-top:2px}
+        .card-info .desc{font-size:12px;color:#999;margin-top:4px}
+        .card-info .benefits{font-size:12px;color:#666;margin-top:6px;line-height:1.6}
+        .card-check{
+            width:24px;height:24px;border-radius:50%;border:2px solid #ddd;
+            flex-shrink:0;display:flex;align-items:center;justify-content:center;
+        }
+        .card-item.active .card-check{
+            background:#c0392b;border-color:#c0392b;color:#fff;font-size:14px;
+        }
+
+        .status-card{
+            background:#fff;border-radius:16px;padding:20px;
+            margin:16px 0;box-shadow:0 2px 12px rgba(0,0,0,.06);
+        }
+        .status-card .title{font-size:15px;font-weight:600;margin-bottom:12px;color:#333}
+        .status-row{
+            display:flex;justify-content:space-between;padding:8px 0;
+            border-bottom:1px solid #f5f5f5;font-size:14px;
+        }
+        .status-row:last-child{border-bottom:none}
+        .status-row .label{color:#999}
+        .status-row .value{font-weight:600}
+        .status-row .value.active{color:#27ae60}
+        .status-row .value.locked{color:#e67e22}
+        .status-row .value.code{color:#c0392b;font-size:16px;letter-spacing:1px;font-family:monospace}
+
+        .sub-card-item{
+            background:#fafafa;border-radius:10px;padding:12px 16px;
+            margin-bottom:6px;display:flex;align-items:center;
+            justify-content:space-between;font-size:13px;
+        }
+        .sub-card-item .left{display:flex;align-items:center;gap:8px}
+        .badge-locked{background:#fef3e2;color:#e67e22;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600}
+        .badge-active{background:#e8f8e8;color:#27ae60;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600}
+
+        .points-card{
+            background:linear-gradient(135deg,#8e44ad,#9b59b6);
+            color:#fff;border-radius:16px;padding:20px;
+            margin:16px 0;box-shadow:0 2px 12px rgba(0,0,0,.1);
+        }
+        .points-card .num{font-size:36px;font-weight:700}
+        .points-card .lbl{font-size:13px;opacity:.8;margin-top:4px}
+
+        .btn{
+            display:block;width:100%;padding:14px;border:none;
+            border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;
+            transition:all .3s;text-align:center;
+        }
+        .btn-primary{background:linear-gradient(135deg,#c0392b,#e74c3c);color:#fff}
+        .btn-primary:disabled{background:#ccc;cursor:not-allowed}
+        .btn-primary:active{transform:scale(.97)}
+        .btn-outline{background:#fff;color:#c0392b;border:2px solid #c0392b}
+        .btn-sm{padding:8px 16px;font-size:13px;display:inline-block;width:auto;border-radius:8px}
+        .btn-success{background:#27ae60;color:#fff}
+
+        .shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+        .shop-item{
+            background:#fff;border-radius:12px;padding:16px;
+            box-shadow:0 2px 8px rgba(0,0,0,.04);text-align:center;
+        }
+        .shop-item .img{
+            width:100%;height:100px;background:#f5f0eb;border-radius:8px;
+            margin-bottom:10px;display:flex;align-items:center;
+            justify-content:center;font-size:32px;
+        }
+        .shop-item .name{font-size:14px;font-weight:600}
+        .shop-item .pric{font-size:13px;color:#c0392b;font-weight:600;margin-top:4px}
+        .shop-item .tag{
+            font-size:11px;color:#8e44ad;background:#f3e8ff;
+            padding:2px 8px;border-radius:4px;display:inline-block;margin-top:6px;
+        }
+
+        .tab-bar{
+            position:fixed;bottom:0;left:0;right:0;background:#fff;
+            display:flex;border-top:1px solid #eee;padding:8px 0;
+            padding-bottom:env(safe-area-inset-bottom);
+        }
+        .tab-item{
+            flex:1;text-align:center;padding:8px;font-size:11px;color:#999;
+            cursor:pointer;transition:all .2s;
+        }
+        .tab-item.active{color:#c0392b}
+        .tab-item .tab-icon{font-size:22px;display:block;margin-bottom:2px}
+
+        .modal-overlay{
+            display:none;position:fixed;top:0;left:0;right:0;bottom:0;
+            background:rgba(0,0,0,.5);z-index:100;
+            align-items:center;justify-content:center;
+        }
+        .modal-overlay.show{display:flex}
+        .modal{
+            background:#fff;border-radius:20px;padding:24px;
+            width:85%;max-width:360px;text-align:center;
+            max-height:80vh;overflow-y:auto;
+        }
+        .modal h3{font-size:18px;margin-bottom:8px}
+        .modal p{font-size:14px;color:#666;margin-bottom:20px;line-height:1.6}
+        .modal .btn+.btn{margin-top:10px}
+        .modal-section{
+            text-align:left;margin:16px 0;padding:16px;
+            background:#fafafa;border-radius:12px;
+        }
+        .modal-section label{font-size:13px;font-weight:600;display:block;margin-bottom:8px}
+        .modal-section input{
+            width:100%;padding:10px;border:1px solid #ddd;
+            border-radius:8px;font-size:14px;
+        }
+
+        .toast{
+            position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+            background:rgba(0,0,0,.85);color:#fff;padding:16px 24px;
+            border-radius:12px;font-size:14px;z-index:200;
+            display:none;text-align:center;max-width:80%;
+        }
+        .toast.show{display:block;animation:fadeIn .3s}
+        @keyframes fadeIn{from{opacity:0;transform:translate(-50%,-40%)}to{opacity:1;transform:translate(-50%,-50%)}}
+
+        .hidden{display:none!important}
+        .mt-16{margin-top:16px}
+        .mb-8{margin-bottom:8px}
+        .text-center{text-align:center}
+        .text-muted{color:#999;font-size:12px}
+        .flex-center{display:flex;align-items:center;justify-content:center;gap:6px}
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="logo">💆</div>
+    <h1>红辉同创</h1>
+    <p>美容美颜 · 品质生活</p>
+</div>
+
+<div class="container" id="appRoot">
+
+    <!-- ========== 登录页 ========== -->
+    <div id="pageLogin">
+        <div class="login-box">
+            <h2>欢迎</h2>
+            <p class="sub">手机号注册登录</p>
+            <input type="tel" id="phoneInput" placeholder="请输入手机号" maxlength="11">
+            <button class="btn" onclick="login()">登录 / 注册</button>
+        </div>
+    </div>
+
+    <!-- ========== 首页：选购会员卡 ========== -->
+    <div id="pageHome" class="hidden">
+        <div class="card-section">
+            <div class="card-item card-1" onclick="selectCard(1)">
+                <div class="icon">🌟</div>
+                <div class="card-info">
+                    <div class="name">焕容卡</div>
+                    <div class="price">¥2.98</div>
+                    <div class="desc">总控后台激活 · 1年有效期</div>
+                    <div class="benefits">到店体验 · 激活后可推广</div>
+                </div>
+                <div class="card-check" id="check1">✓</div>
+            </div>
+            <div class="card-item card-2" onclick="selectCard(2)">
+                <div class="icon">👨‍👩‍👧‍👦</div>
+                <div class="card-info">
+                    <div class="name">臻雅卡</div>
+                    <div class="price">¥9.80</div>
+                    <div class="desc">含20张焕容卡额度</div>
+                    <div class="benefits">20张焕容卡 · 锁定状态 · 需总控激活</div>
+                </div>
+                <div class="card-check" id="check2">✓</div>
+            </div>
+            <div class="card-item card-3" onclick="selectCard(3)">
+                <div class="icon">👑</div>
+                <div class="card-info">
+                    <div class="name">凰尊卡</div>
+                    <div class="price">¥198</div>
+                    <div class="desc">含20张臻雅卡额度</div>
+                    <div class="benefits">20张臻雅卡 · 锁定状态 · 需总控激活</div>
+                </div>
+                <div class="card-check" id="check3">✓</div>
+            </div>
+            <button class="btn btn-primary mt-16" onclick="purchaseCard()">立即购买</button>
+            <p class="text-muted text-center mt-16">* 购买后卡为锁定状态，需总控后台激活方有推广码</p>
+        </div>
+    </div>
+
+    <!-- ========== 我的页面 ========== -->
+    <div id="pageProfile" class="hidden">
+        <!-- 会员信息 -->
+        <div class="status-card">
+            <div class="title">我的会员</div>
+            <div class="status-row">
+                <span class="label">手机号</span>
+                <span class="value" id="pPhone">—</span>
+            </div>
+            <div class="status-row">
+                <span class="label">当前持有</span>
+                <span class="value" id="pCardName">无</span>
+            </div>
+            <div class="status-row">
+                <span class="label">激活状态</span>
+                <span class="value locked" id="pStatus">🔒 未激活</span>
+            </div>
+            <div class="status-row">
+                <span class="label">有效期至</span>
+                <span class="value" id="pExpiry">—</span>
+            </div>
+            <div class="status-row">
+                <span class="label">推广码</span>
+                <span class="value code" id="pPromo">无（需总控激活）</span>
+            </div>
+        </div>
+
+        <!-- 子卡额度 -->
+        <div id="subCardsWrap" class="hidden">
+            <div class="status-card">
+                <div class="title" id="subTitle">含有的焕容卡额度（20张）</div>
+                <p class="text-muted mb-8">🔒 锁定状态，需总控后台激活</p>
+                <div id="subList"></div>
+                <div class="flex-center mt-16">
+                    <span class="badge-locked" id="lockedCount">🔒 锁定 20</span>
+                    <span class="badge-active" id="activeCount">✅ 已激活 0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 积分 -->
+        <div class="points-card">
+            <div class="lbl">我的积分</div>
+            <div class="num" id="pPoints">0</div>
+            <div class="lbl">积分由总控发放，可兑换商城产品</div>
+        </div>
+
+        <!-- 推广统计 -->
+        <div class="status-card">
+            <div class="title">推广统计</div>
+            <div class="status-row">
+                <span class="label">累计推广</span>
+                <span class="value" id="pPromoCount">0 人</span>
+            </div>
+            <div class="status-row">
+                <span class="label">可推广焕容卡</span>
+                <span class="value" id="pRemainC1">—</span>
+            </div>
+            <div class="status-row">
+                <span class="label">可推广臻雅卡</span>
+                <span class="value" id="pRemainC2">—</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== 商城 ========== -->
+    <div id="pageShop" class="hidden">
+        <h2 style="font-size:18px;margin-top:16px;margin-bottom:4px">积分商城</h2>
+        <p class="text-muted mb-8">使用积分兑换美容产品</p>
+        <div class="shop-grid" id="shopGrid"></div>
+    </div>
+</div>
+
+<!-- 底部导航 -->
+<div class="tab-bar" id="tabBar">
+    <div class="tab-item active" onclick="switchTab('home',this)">
+        <span class="tab-icon">🏠</span>首页
+    </div>
+    <div class="tab-item" onclick="switchTab('shop',this)">
+        <span class="tab-icon">🛍️</span>商城
+    </div>
+    <div class="tab-item" onclick="switchTab('profile',this)">
+        <span class="tab-icon">👤</span>我的
+    </div>
+</div>
+
+<!-- 购买弹窗 -->
+<div class="modal-overlay" id="buyModal">
+    <div class="modal">
+        <h3 id="buyTitle">确认购买</h3>
+        <p id="buyDesc">购买后需总控后台激活</p>
+        <button class="btn btn-primary" onclick="confirmBuy()">确认购买</button>
+        <button class="btn btn-outline" onclick="closeModal('buyModal')">取消</button>
+    </div>
+</div>
+
+<!-- 总控后台 -->
+<div class="modal-overlay" id="adminModal">
+    <div class="modal" style="text-align:left">
+        <h3 style="text-align:center">⚙️ 总控后台</h3>
+        <p class="text-muted text-center">管理：${phone}</p>
+
+        <div class="modal-section" style="background:#f0fdf4">
+            <label style="color:#27ae60">💰 发放积分</label>
+            <div style="display:flex;gap:8px">
+                <input type="number" id="adminPoints" value="50" min="1">
+                <button class="btn btn-sm btn-success" onclick="adminAddPoints()">发放</button>
+            </div>
+        </div>
+
+        <div class="modal-section" style="background:#fff7ed">
+            <label style="color:#e67e22">🔓 激活卡项</label>
+            <p class="text-muted" style="margin:0 0 8px">点击按钮激活一张锁定中的卡，自动生成推广码</p>
+            <div id="adminActivateArea">
+                <p class="text-muted" id="adminNoCards">无待激活的卡</p>
+            </div>
+        </div>
+
+        <button class="btn btn-outline mt-16" onclick="closeModal('adminModal')">关闭</button>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    // ==================== 数据模型 ====================
+    const CARD = {
+        1: { name:'焕容卡', price:2.98, emoji:'🌟', subType:null, subCount:0, subName:null },
+        2: { name:'臻雅卡', price:9.80, emoji:'👨‍👩‍👧‍👦', subType:1, subCount:20, subName:'焕容卡' },
+        3: { name:'凰尊卡', price:198, emoji:'👑', subType:2, subCount:20, subName:'臻雅卡' }
+    };
+
+    const SHOP = [
+        { name:'面部护理', pts:50, emoji:'✨', desc:'深层清洁+补水' },
+        { name:'肩颈按摩', pts:30, emoji:'💆', desc:'30分钟舒缓' },
+        { name:'面膜礼盒', pts:80, emoji:'🎁', desc:'5片装补水修复' },
+        { name:'护手霜', pts:20, emoji:'🧴', desc:'滋润保湿' },
+    ];
+
+    // 数据存储 key = 手机号
+    let currentUser = null;
+    let selectedCard = 1;
+
+    function getDB() {
+        try { return JSON.parse(localStorage.getItem('redglow_db')) || {}; }
+        catch { return {}; }
+    }
+    function saveDB(db) { localStorage.setItem('redglow_db', JSON.stringify(db)); }
+
+    function getUser(phone) {
+        const db = getDB();
+        if (!db[phone]) {
+            db[phone] = {
+                phone: phone,
+                // 主卡
+                mainLevel: 0,
+                mainActive: false,
+                mainExpiry: null,
+                mainPromo: '',
+                // 子卡 [{locked, activated, promo}]
+                subs: [],
+                points: 0,
+                promoCount: 0
+            };
+            saveDB(db);
+        }
+        return db[phone];
+    }
+
+    function saveUser() {
+        if (!currentUser) return;
+        const db = getDB();
+        db[currentUser.phone] = currentUser;
+        saveDB(db);
+    }
+
+    // ==================== 登录 ====================
+    function login() {
+        const phone = document.getElementById('phoneInput').value.trim();
+        if (phone.length < 11) { showToast('请输入完整手机号'); return; }
+        currentUser = getUser(phone);
+        document.getElementById('pageLogin').classList.add('hidden');
+        document.getElementById('pageHome').classList.remove('hidden');
+        document.getElementById('tabBar').classList.remove('hidden');
+        showToast(`✅ 欢迎，${phone}`);
+        selectCard(1);
+        renderAll();
+    }
+
+    // ==================== 选卡 ====================
+    function selectCard(n) {
+        selectedCard = n;
+        document.querySelectorAll('.card-item').forEach((e,i)=>e.classList.toggle('active',i+1===n));
+    }
+
+    function purchaseCard() {
+        const c = CARD[selectedCard];
+        document.getElementById('buyTitle').textContent = `购买${c.name}`;
+        document.getElementById('buyDesc').textContent = `确认购买${c.name} ¥${c.price}？购买后为锁定状态，需总控后台激活。`;
+        document.getElementById('buyModal').classList.add('show');
+    }
+
+    function confirmBuy() {
+        const lv = selectedCard;
+        const c = CARD[lv];
+        
+        // 设置主卡
+        currentUser.mainLevel = lv;
+        currentUser.mainActive = false;
+        currentUser.mainExpiry = null;
+        currentUser.mainPromo = '';
+
+        // 生成子卡（全部锁定）
+        currentUser.subs = [];
+        if (c.subCount > 0) {
+            for (let i = 0; i < c.subCount; i++) {
+                currentUser.subs.push({ locked: true, activated: false, promo: '' });
+            }
+        }
+
+        saveUser();
+        closeModal('buyModal');
+        showToast(`✅ ${c.name}购买成功！卡为锁定状态，需总控后台激活`);
+        switchTab('profile', document.querySelector('.tab-item:nth-child(3)'));
+    }
+
+    // ==================== 总控后台 ====================
+    document.querySelector('.header .logo').addEventListener('dblclick', function() {
+        if (!currentUser) { showToast('请先登录'); return; }
+        buildAdminPanel();
+        document.getElementById('adminModal').classList.add('show');
+    });
+
+    function buildAdminPanel() {
+        const area = document.getElementById('adminActivateArea');
+        const lockedSubs = currentUser.subs.filter(s => s.locked).length;
+        const lockedMain = currentUser.mainLevel > 0 && !currentUser.mainActive;
+        
+        if (!lockedMain && lockedSubs === 0) {
+            area.innerHTML = '<p class="text-muted">✅ 所有卡项已激活</p>';
+            return;
+        }
+
+        let html = '';
+        if (lockedMain) {
+            html += `<button class="btn btn-sm btn-success" onclick="adminActivateMain()" style="width:100%;margin-bottom:8px">
+                🔓 激活主卡（${CARD[currentUser.mainLevel].name}）
+            </button>`;
+        }
+        if (lockedSubs > 0) {
+            const subInfo = CARD[currentUser.mainLevel];
+            const subName = subInfo ? subInfo.subName : '焕容卡';
+            html += `<p class="text-muted">还有 ${lockedSubs} 张${subName}待激活</p>
+                <button class="btn btn-sm btn-success" onclick="adminActivateSub()" style="width:100%">
+                    🔓 激活1张${subName}
+                </button>`;
+        }
+        area.innerHTML = html;
+    }
+
+    function adminActivateMain() {
+        currentUser.mainActive = true;
+        const expiry = new Date();
+        expiry.setFullYear(expiry.getFullYear() + 1);
+        currentUser.mainExpiry = expiry.toISOString();
+        currentUser.mainPromo = 'HT' + Date.now().toString(36).toUpperCase();
+        saveUser();
+        showToast(`✅ 主卡已激活！推广码：${currentUser.mainPromo}`);
+        buildAdminPanel();
+        renderAll();
+    }
+
+    function adminActivateSub() {
+        const idx = currentUser.subs.findIndex(s => s.locked);
+        if (idx === -1) { showToast('没有可激活的子卡'); return; }
+        
+        currentUser.subs[idx].locked = false;
+        currentUser.subs[idx].activated = true;
+        currentUser.subs[idx].promo = 'HT' + Date.now().toString(36).toUpperCase() + (idx+1);
+        
+        // 如果主卡还没激活，同步激活
+        if (currentUser.mainLevel > 0 && !currentUser.mainActive) {
+            currentUser.mainActive = true;
+            const expiry = new Date();
+            expiry.setFullYear(expiry.getFullYear() + 1);
+            currentUser.mainExpiry = expiry.toISOString();
+            currentUser.mainPromo = 'HT' + Date.now().toString(36).toUpperCase();
+        }
+        
+        saveUser();
+        const subName = CARD[currentUser.mainLevel]?.subName || '焕容卡';
+        showToast(`🔓 已激活1张${subName}，推广码已生成`);
+        buildAdminPanel();
+        renderAll();
+    }
+
+    function adminAddPoints() {
+        const v = parseInt(document.getElementById('adminPoints').value);
+        if (!v || v <= 0) { showToast('请输入有效数量'); return; }
+        currentUser.points += v;
+        saveUser();
+        showToast(`💰 已发放 ${v} 积分`);
+        renderAll();
+    }
+
+    // ==================== 渲染 ====================
+    function renderAll() {
+        if (!currentUser) return;
+        const u = currentUser;
+        const card = CARD[u.mainLevel] || null;
+
+        // 我的页面
+        document.getElementById('pPhone').textContent = u.phone;
+        document.getElementById('pCardName').textContent = card ? card.name : '无';
+        
+        const st = document.getElementById('pStatus');
+        if (u.mainActive) {
+            st.textContent = '✅ 已激活';
+            st.className = 'value active';
+        } else if (card) {
+            st.textContent = '🔒 未激活';
+            st.className = 'value locked';
+        } else {
+            st.textContent = '—';
+            st.className = 'value';
+        }
+
+        document.getElementById('pExpiry').textContent = u.mainExpiry 
+            ? new Date(u.mainExpiry).toLocaleDateString('zh-CN') : '—';
+
+        const pr = document.getElementById('pPromo');
+        if (u.mainPromo) {
+            pr.textContent = u.mainPromo;
+            pr.className = 'value code';
+        } else if (u.mainLevel > 0) {
+            pr.textContent = '🔒 无（需总控激活）';
+            pr.className = 'value locked';
+        } else {
+            pr.textContent = '无';
+            pr.className = 'value';
+        }
+
+        document.getElementById('pPoints').textContent = u.points;
+        document.getElementById('pPromoCount').textContent = u.promoCount + ' 人';
+
+        // 子卡
+        const wrap = document.getElementById('subCardsWrap');
+        if (u.subs.length > 0) {
+            wrap.classList.remove('hidden');
+            const subName = CARD[u.mainLevel]?.subName || '焕容卡';
+            document.getElementById('subTitle').textContent = `含有的${subName}额度（${u.subs.length}张）`;
+            
+            const locked = u.subs.filter(s => s.locked).length;
+            const active = u.subs.filter(s => s.activated).length;
+            document.getElementById('lockedCount').textContent = `🔒 锁定 ${locked}`;
+            document.getElementById('activeCount').textContent = `✅ 已激活 ${active}`;
+
+            document.getElementById('subList').innerHTML = u.subs.map(s => `
+                <div class="sub-card-item">
+                    <div class="left">
+                        ${s.locked ? '🔒' : '🔓'}
+                        <strong>${subName}</strong>
+                    </div>
+                    <div>
+                        ${s.locked 
+                            ? '<span class="badge-locked">锁定</span>'
+                            : `<span class="badge-active">已激活</span> ${s.promo || ''}`
+                        }
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('pRemainC1').textContent = 
+                u.mainLevel === 2 ? `${locked} 张锁定 · ${active} 张可推广` : 
+                u.mainLevel === 3 ? '（含20张臻雅卡）' : '0 张';
+            document.getElementById('pRemainC2').textContent = 
+                u.mainLevel === 3 ? `${locked} 张锁定 · ${active} 张可推广` : '0 张';
+        } else {
+            wrap.classList.add('hidden');
+            document.getElementById('pRemainC1').textContent = '—';
+            document.getElementById('pRemainC2').textContent = '—';
+        }
+    }
+
+    // 商城
+    function renderShop() {
+        document.getElementById('shopGrid').innerHTML = SHOP.map(item => `
+            <div class="shop-item">
+                <div class="img">${item.emoji}</div>
+                <div class="name">${item.name}</div>
+                <div class="pric">${item.desc}</div>
+                <div class="tag">${item.pts} 积分</div>
+                <button class="btn btn-sm btn-outline mt-16" onclick="buyItem('${item.name}',${item.pts})">兑换</button>
+            </div>
+        `).join('');
+    }
+
+    function buyItem(name, pts) {
+        if (!currentUser) { showToast('请先登录'); return; }
+        if (!currentUser.mainActive) { showToast('⚠️ 请先联系总控激活会员卡'); return; }
+        if (currentUser.points < pts) { showToast(`❌ 积分不足，需要 ${pts} 积分`); return; }
+        currentUser.points -= pts;
+        saveUser();
+        showToast(`🎉 成功兑换「${name}」！`);
+        renderAll();
+    }
+
+    // ==================== Tab & 弹窗 ====================
+    function switchTab(tab, el) {
+        document.querySelectorAll('.tab-item').forEach(t=>t.classList.remove('active'));
+        if(el)el.classList.add('active');
+        ['pageHome','pageProfile','pageShop'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+        if(tab==='home') {
+            document.getElementById('pageHome').classList.remove('hidden');
+            selectCard(selectedCard);
+        } else if(tab==='profile') {
+            document.getElementById('pageProfile').classList.remove('hidden');
+            renderAll();
+        } else if(tab==='shop') {
+            document.getElementById('pageShop').classList.remove('hidden');
+            renderShop();
+        }
+    }
+
+    function closeModal(id){document.getElementById(id).classList.remove('show')}
+
+    function showToast(msg){
+        const t=document.getElementById('toast');
+        t.textContent=msg;t.classList.add('show');
+        setTimeout(()=>t.classList.remove('show'),2000);
+    }
+
+    // ==================== 初始化 ====================
+    document.getElementById('tabBar').classList.add('hidden');
+</script>
+</body>
+</html>
